@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "power-adapter",
+  "title": "Power adapter",
+  "description": "One adjustable laptop power adapter for Blender: a black brick with a socket at one end and a lead at the other.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/power-adapter",
+  "tags": [
+    "2000s",
+    "adapter",
+    "cable",
+    "charger",
+    "computer",
+    "electronics",
+    "laptop",
+    "modern",
+    "power"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
