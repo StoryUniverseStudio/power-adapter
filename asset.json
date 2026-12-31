@@ -1,26 +1,58 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "power-adapter",
   "title": "Power adapter",
   "description": "One adjustable laptop power adapter for Blender: a black brick with a socket at one end and a lead at the other.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/power-adapter",
-  "tags": [
-    "2000s",
-    "adapter",
-    "cable",
-    "charger",
-    "computer",
-    "electronics",
-    "laptop",
-    "modern",
-    "power"
-  ],
+  "tags": ["2000s", "adapter", "cable", "charger", "computer", "electronics", "laptop", "modern", "power"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "adapter", "name": "Adapter", "offer": {"kind": "node_group", "name": "Power adapter"}, "settings": {"Seed": 1}},
+    {
+      "id": "adapter-without-lead",
+      "name": "Adapter without lead",
+      "offer": {"kind": "node_group", "name": "Power adapter"},
+      "settings": {"Seed": 2, "Lead": 0.0}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Power adapter",
+        "kind": "node_group",
+        "file": "Power adapter.blend",
+        "settings": [
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.108, "min": 0.07, "max": 0.18},
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.047, "min": 0.035, "max": 0.09},
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.03, "min": 0.022, "max": 0.05},
+          {
+            "name": "Lead",
+            "type": "number",
+            "unit": "m",
+            "default": 0.45,
+            "min": 0.0,
+            "max": 1.5,
+            "description": "How far the loose lead reaches along the floor. 0 leaves it off"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Case", "Socket", "Light", "Metal"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Power adapter", "kind": "object", "file": "Power adapter.blend"}
+    ]
   }
 }
